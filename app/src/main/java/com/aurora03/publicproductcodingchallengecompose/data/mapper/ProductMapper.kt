@@ -26,7 +26,7 @@ class ProductMapper @Inject constructor(){
             images = dto.images,
             version = dto.version,
             createdAt = dto.createdAt,
-            updatedAt = dto.updateAt,
+            updatedAt = dto.updatedAt,
             category = mapToDomainCategory(dto.category)
         )
     }

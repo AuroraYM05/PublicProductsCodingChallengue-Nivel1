@@ -29,7 +29,7 @@ data class ProductDto(
     @Json(name = "images") val images : List<String>,
     @Json(name = "version") val version : Int,
     @Json(name = "createdAt") val createdAt: String,
-    @Json(name = "updatedAt") val updateAt: String,
+    @Json(name = "updatedAt") val updatedAt: String,
     @Json(name = "category") val category: CategoryDTO
 )
 

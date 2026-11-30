@@ -1,0 +1,18 @@
+package com.aurora03.publicproductcodingchallengecompose.presentation.products
+
+import com.aurora03.publicproductcodingchallengecompose.domain.model.Product
+
+data class ProductListState(
+    val products: List<Product> = emptyList(),
+    val isLoading: Boolean = false,
+    val errorMessage: String? = null,
+    val hasError: Boolean = false
+)
+
+sealed interface ProductListAction{
+
+    data object LoadProducts: ProductListAction
+
+    data object ClearError: ProductListAction
+
+}
