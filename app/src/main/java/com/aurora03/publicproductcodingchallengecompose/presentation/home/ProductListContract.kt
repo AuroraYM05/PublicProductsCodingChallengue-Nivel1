@@ -1,4 +1,4 @@
-package com.aurora03.publicproductcodingchallengecompose.presentation.products
+package com.aurora03.publicproductcodingchallengecompose.presentation.home
 
 import com.aurora03.publicproductcodingchallengecompose.domain.model.Product
 

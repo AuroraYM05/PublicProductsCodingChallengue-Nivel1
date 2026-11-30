@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">PublicProductCodingChallengeCompose</string>
+    
+    <!--Vista ProductListScreen-->
+    <string name="text_products">Lista de productos</string>
+    <string name="errorMessage">No se lograrón cargar los productos</string>
+    <string name="txt_btn_error">Reintentar</string>
+    <string name="text_empty_error">No hay productos disponible</string>
 </resources>

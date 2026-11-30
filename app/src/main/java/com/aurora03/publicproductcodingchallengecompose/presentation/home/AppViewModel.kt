@@ -1,4 +1,4 @@
-package com.aurora03.publicproductcodingchallengecompose.presentation
+package com.aurora03.publicproductcodingchallengecompose.presentation.home
 
 import android.util.Log
 import androidx.lifecycle.ViewModel
@@ -6,10 +6,6 @@ import androidx.lifecycle.viewModelScope
 import com.aurora03.publicproductcodingchallengecompose.core.util.Resource
 import com.aurora03.publicproductcodingchallengecompose.domain.usecase.GetCategoriesUseCase
 import com.aurora03.publicproductcodingchallengecompose.domain.usecase.GetProductsUseCase
-import com.aurora03.publicproductcodingchallengecompose.presentation.products.CategoriesListAction
-import com.aurora03.publicproductcodingchallengecompose.presentation.products.CategoriesListState
-import com.aurora03.publicproductcodingchallengecompose.presentation.products.ProductListAction
-import com.aurora03.publicproductcodingchallengecompose.presentation.products.ProductListState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -54,9 +50,7 @@ class AppViewModel @Inject constructor(
     private fun loadProducts() {
         viewModelScope.launch {
             getProductsUseCase().collect { result ->
-
                 when (result) {
-
                     is Resource.Loading -> {
                         _uiProductsState.update { currentState ->
                             currentState.copy(
