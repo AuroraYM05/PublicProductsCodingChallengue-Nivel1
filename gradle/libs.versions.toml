@@ -15,6 +15,7 @@ moshi = "1.15.1" # Convierte datos JSON en objetos Kotlin y viceversa.
 okhttp = "4.12.0" # Gestiona las conexiones HTTP y permite configurar solicitudes, tiempos de espera e interceptores.
 navigationCompose = "2.8.5" # Permite navegar entre pantallas de una aplicación Jetpack Compose.
 hiltNavigationCompose = "1.2.0" # Facilita la integración de Hilt y los ViewModel con la navegación de Compose.
+coil = "2.7.0" # Permite cargar y mostrar imágenes, por ejemplo, desde direcciones URL en una interfaz Android.
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -52,6 +53,11 @@ logging-interceptor = { group = "com.squareup.okhttp3", name = "logging-intercep
 #NavigationCompose
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
 
+# Coil
+coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil", module = "io.coil-kt:coil-compose"}
+
+#Icons
+compose-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

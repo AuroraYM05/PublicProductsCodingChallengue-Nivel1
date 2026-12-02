@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -17,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
@@ -25,10 +27,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aurora03.publicproductcodingchallengecompose.R
 import com.aurora03.publicproductcodingchallengecompose.domain.model.Category
 import com.aurora03.publicproductcodingchallengecompose.domain.model.Product
+import com.aurora03.publicproductcodingchallengecompose.ui.theme.Inter
 import com.aurora03.publicproductcodingchallengecompose.ui.theme.PublicProductCodingChallengeComposeTheme
 
 @Composable
 fun ProductListScreen(
+    onNavigateToDetail: (String) -> Unit,
     viewModel: AppViewModel = hiltViewModel(),
 ){
     val uiState by viewModel.uiProductState.collectAsStateWithLifecycle()
@@ -36,11 +40,13 @@ fun ProductListScreen(
     ProductListContent(
         state = uiState,
         onAction = { action ->
-            viewModel.onAction(action)
+            when(action){
+                is ProductListAction.OnProductClicked -> onNavigateToDetail(action.productId)
+                else -> viewModel.onAction(action)
+            }
         }
     )
 }
-
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -55,7 +61,10 @@ private fun ProductListContent(
                 title = {
                     Text(
                         text = stringResource(R.string.text_products),
-                        fontSize = 22.sp
+                        fontSize = 20.sp,
+                        fontFamily = Inter,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onBackground
                     )
                 }
             )
@@ -83,7 +92,10 @@ private fun ProductListContent(
                             items = state.products,
                             key = {product -> product.id}
                         ){product ->
-                            ProductLisItem(product = product
+                            ProductLisItem(product = product,
+                                onClick = {
+                                    onAction(ProductListAction.OnProductClicked(product.id))
+                                }
                             )
                         }
                     }
@@ -165,7 +177,7 @@ fun ProductListScreenPreview(){
         ProductListContent(
             state = ProductListState(
                 products = products,
-            ), onAction = {}
+            ), onAction = {},
         )
     }
 }
@@ -177,7 +189,7 @@ fun ProductListScreenDarkPreview(){
         ProductListContent(
             state = ProductListState(
                 products = products,
-            ), onAction = {}
+            ), onAction = {},
         )
     }
 }

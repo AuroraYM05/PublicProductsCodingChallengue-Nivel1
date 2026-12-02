@@ -1,9 +1,13 @@
 package com.aurora03.publicproductcodingchallengecompose.data.service
 
+import com.aurora03.publicproductcodingchallengecompose.data.model.ProductDetailResponseDto
+import com.aurora03.publicproductcodingchallengecompose.data.model.ProductDto
 import com.aurora03.publicproductcodingchallengecompose.data.model.ProductResponseDTO
 import com.aurora03.publicproductcodingchallengecompose.data.model.ResponseCategoriesDto
+import com.aurora03.publicproductcodingchallengecompose.domain.model.Product
 import retrofit2.Response
 import retrofit2.http.GET
+import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface ApiService {
@@ -18,4 +22,7 @@ interface ApiService {
         @Query("page") page: Int,
         @Query("limit") limit: Int
     ): Response<ResponseCategoriesDto>
+
+    @GET("public/products/{id}")
+    suspend fun getProductById(@Path("id") id: String): Response<ProductDetailResponseDto>
 }

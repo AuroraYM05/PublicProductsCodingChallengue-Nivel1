@@ -13,6 +13,11 @@ data class ProductResponseDTO(
     @Json(name = "meta") val meta: PaginationDto
 )
 
+@JsonClass(generateAdapter = true)
+data class ProductDetailResponseDto(
+    @Json(name = "data") val data: ProductDto
+)
+
 
 @JsonClass(generateAdapter = true)
 data class ProductDto(

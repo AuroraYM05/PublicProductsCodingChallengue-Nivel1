@@ -6,4 +6,14 @@
     <string name="errorMessage">No se lograrón cargar los productos</string>
     <string name="txt_btn_error">Reintentar</string>
     <string name="text_empty_error">No hay productos disponible</string>
+
+    <!--Vista ProductDetailScreen-->
+    <string name="txt_titleDetails">Detalle del producto</string>
+    <string name="icon_back">Regresar</string>
+    <string name="description_image_empty">Imagen no disponible</string>
+    <string name="description_product">Descripción:</string>
+    <string name="stock_product">Stock</string>
+    <string name="status_product">Estado</string>
+    <string name="category_product">Categoría</string>
+
 </resources>

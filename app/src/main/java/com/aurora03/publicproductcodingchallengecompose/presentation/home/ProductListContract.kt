@@ -9,9 +9,11 @@ data class ProductListState(
     val hasError: Boolean = false
 )
 
-sealed interface ProductListAction{
+sealed interface ProductListAction {
 
-    data object LoadProducts: ProductListAction
+    data object LoadProducts : ProductListAction
+
+    data class OnProductClicked(val productId : String): ProductListAction
 
     data object ClearError: ProductListAction
 

@@ -33,16 +33,18 @@ class AppViewModel @Inject constructor(
     // Acciones de productos
     fun onAction(action: ProductListAction) {
         when (action) {
-            ProductListAction.LoadProducts -> loadProducts()
-            ProductListAction.ClearError -> clearProductsError()
+            is ProductListAction.LoadProducts -> loadProducts()
+            is ProductListAction.ClearError -> clearProductsError()
+            is ProductListAction.OnProductClicked ->{
+            }
         }
     }
 
     // Acciones de categorías
     fun onCategoriesAction(action: CategoriesListAction) {
         when (action) {
-            CategoriesListAction.LoadCategories -> loadCategories()
-            CategoriesListAction.ClearError -> clearCategoriesError()
+            is CategoriesListAction.LoadCategories -> loadCategories()
+            is CategoriesListAction.ClearError -> clearCategoriesError()
         }
     }
 
@@ -79,6 +81,7 @@ class AppViewModel @Inject constructor(
                     is Resource.Error -> {
                         _uiProductsState.update { currentState ->
                             currentState.copy(
+                                products = emptyList(),
                                 isLoading = false,
                                 hasError = true,
                                 errorMessage = result.message

@@ -12,32 +12,62 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    //Es para el fondo general de la pantalla
+    background = backgroundDark,
+
+    //Tarjetas y contenedores
+    surface = surfaceDark,
+
+    //Elementos destacados e iconos principales
+    primary = primaryDark,
+
+    //Detalles secundarios
+    secondary = secondaryDark,
+
+    //Es para iconos y elementos secundarios
+    onSecondary = accentDark,
+
+    //Iconos secundarios
+    onBackground = onBackgroundDark,
+
+    //Etiquetas y descripciones secundarias
+    onSurfaceVariant = onSurfaceVariantDark,
+
+    //Divisores y bordes
+    outline = outlineDark
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+    //Es para el fondo general de la pantalla
+    background = backgroundLight,
 
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    //Tarjetas y contenedores
+    surface = surfaceLight,
+
+    //Elementos destacados e iconos principales
+    primary = primaryLight,
+
+    //Detalles secundarios
+    secondary = secondaryLight,
+
+    //Es para iconos y elementos secundarios
+    onSecondary = accentLight,
+
+    //Iconos secundarios
+    onBackground = onBackgroundLight,
+
+    //Etiquetas y descripciones secundarias
+    onSurfaceVariant = onSurfaceVariantLight,
+
+    //Divisores y bordes
+    outline = outlineLight
 )
 
 @Composable
 fun PublicProductCodingChallengeComposeTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {

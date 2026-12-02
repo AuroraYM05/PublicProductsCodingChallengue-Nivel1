@@ -6,6 +6,7 @@ import com.aurora03.publicproductcodingchallengecompose.data.mapper.CategoriesMa
 import com.aurora03.publicproductcodingchallengecompose.data.mapper.ProductMapper
 import com.aurora03.publicproductcodingchallengecompose.data.service.ApiService
 import com.aurora03.publicproductcodingchallengecompose.domain.model.PageCategories
+import com.aurora03.publicproductcodingchallengecompose.domain.model.Product
 import com.aurora03.publicproductcodingchallengecompose.domain.model.ProductPage
 import com.aurora03.publicproductcodingchallengecompose.domain.repository.AppRepository
 import kotlinx.coroutines.CancellationException
@@ -51,7 +52,8 @@ class AppRepositoryImpl @Inject constructor(
             throw e
         }
         catch (e: Exception){
-            emit(Resource.Error(message = e.localizedMessage ?: "Error desconocido", e))
+            emit(Resource.Error(message = "No fue posible cargar los productos. " +
+                    "Verifica tu conexión a internet e inténtalo nuevamente.", e))
         }
     }
 
@@ -78,6 +80,29 @@ class AppRepositoryImpl @Inject constructor(
             throw e
         }catch (e: Exception){
             emit(Resource.Error(message = e.localizedMessage?: "Error desconocido", e))
+        }
+    }
+
+    override fun getProductById(id: String): Flow<Resource<Product>> = flow {
+        emit(Resource.Loading)
+        try {
+            val response = apiService.getProductById(id)
+            if (response.isSuccessful){
+                val dto = response.body()?.data
+                if (dto != null){
+                    val product = productMapper.mapToDomain(dto)
+                    emit(Resource.Success(data = product))
+                }else{
+                    emit(Resource.Error(response.message() ?: "Error desconocido"))
+                }
+            }else{
+                emit(Resource.Error("Error HTTP: ${response.code()} - ${response.message()}"))
+            }
+        }catch (e: CancellationException){
+            throw e
+        }catch (e: Exception){
+            emit(Resource.Error( message = "No fue posible cargar el detalle del producto. " +
+                    "Verifica tu conexión a internet e inténtelo nuevamente", e))
         }
     }
 }

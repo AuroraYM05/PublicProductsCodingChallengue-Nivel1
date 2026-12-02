@@ -7,4 +7,7 @@ sealed class Screen {
 
     @Serializable
     data object ProductList: Screen()
+
+    @Serializable
+    data class ProductDetail(val productId: String) : Screen()
 }
