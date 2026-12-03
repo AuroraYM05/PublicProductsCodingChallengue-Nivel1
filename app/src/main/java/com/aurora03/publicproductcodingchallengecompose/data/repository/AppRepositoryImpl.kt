@@ -4,11 +4,13 @@ import android.util.Log
 import com.aurora03.publicproductcodingchallengecompose.core.util.Resource
 import com.aurora03.publicproductcodingchallengecompose.data.mapper.CategoriesMapper
 import com.aurora03.publicproductcodingchallengecompose.data.mapper.ProductMapper
+import com.aurora03.publicproductcodingchallengecompose.data.model.ApiErrorResponseDto
 import com.aurora03.publicproductcodingchallengecompose.data.service.ApiService
 import com.aurora03.publicproductcodingchallengecompose.domain.model.PageCategories
 import com.aurora03.publicproductcodingchallengecompose.domain.model.Product
 import com.aurora03.publicproductcodingchallengecompose.domain.model.ProductPage
 import com.aurora03.publicproductcodingchallengecompose.domain.repository.AppRepository
+import com.squareup.moshi.Moshi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -17,8 +19,11 @@ import javax.inject.Inject
 class AppRepositoryImpl @Inject constructor(
     private val apiService: ApiService,
     private val productMapper : ProductMapper,
-    private val categoriesMapper: CategoriesMapper
+    private val categoriesMapper: CategoriesMapper,
+    private val moshi: Moshi
 ): AppRepository{
+    //Crea un adaptador para convertir el Json en un objeto Kotlin
+    private val errorAdapter = moshi.adapter(ApiErrorResponseDto::class.java)
 
     companion object{
         private const val TAG = "AppRepositoryImpl"
@@ -96,7 +101,23 @@ class AppRepositoryImpl @Inject constructor(
                     emit(Resource.Error(response.message() ?: "Error desconocido"))
                 }
             }else{
-                emit(Resource.Error("Error HTTP: ${response.code()} - ${response.message()}"))
+                val errorJson = response.errorBody()?.string()
+
+                val apiError = errorJson?.let { json ->
+                    errorAdapter.fromJson(json)
+                }
+                apiError?.requestId?.let { requestId ->
+                    Log.e(TAG, "Error en la petición, requestId : $requestId")
+                }
+
+                val errorMessage = when(response.code()) {
+                    404 -> "El producto no fue encontrado"
+                    422 -> "El identificador del producto no es valido"
+                    403 -> "No tienes permiso para consultar este producto"
+                    else -> "No fue posible cargar el detalle del producto"
+                }
+
+                emit(Resource.Error(errorMessage))
             }
         }catch (e: CancellationException){
             throw e
