@@ -14,7 +14,12 @@ interface ApiService {
     @GET("public/products")
     suspend fun getProducts(
         @Query("page") page: Int,
-        @Query("limit") limit: Int
+        @Query("limit") limit: Int,
+        @Query("sort") sort: String?,
+        @Query("order") order: String?,
+        @Query("search") search: String?,
+        @Query("status") status: String?,
+        @Query("categoryId") categoryId: String?
     ): Response<ProductResponseDTO>
 
     @GET("public/categories")

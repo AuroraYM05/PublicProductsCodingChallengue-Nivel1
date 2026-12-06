@@ -29,13 +29,28 @@ class AppRepositoryImpl @Inject constructor(
         private const val TAG = "AppRepositoryImpl"
     }
 
-    override fun getProducts(): Flow<Resource<ProductPage>>  = flow{
+    override fun getProducts(
+        page: Int,
+        limit: Int,
+        search: String?,
+        status: String?,
+        categoryId: String?,
+        sort: String?,
+        order: String?
+    ): Flow<Resource<ProductPage>>  = flow{
         emit(Resource.Loading) //Estado inicial
 
         try {
             Log.d(TAG, "Iniciando la petición de productos.")
             //Guarda la respuesta a la peticion HTTP
-            val responseProducts = apiService.getProducts(1, 10)
+            val responseProducts = apiService.getProducts(
+                page = page,
+                limit = limit,
+                search = search,
+                status = status,
+                categoryId = categoryId,
+                sort = sort,
+                order = order)
             //Comprobamos que la respuesta HTTP sea exitosa
             if (responseProducts.isSuccessful){
                 //Guarda el cuerpo de la respuesta
@@ -43,15 +58,42 @@ class AppRepositoryImpl @Inject constructor(
                 //Se comprueba si el cuerpo de la respuesta no sea nulo.
                 if (dto != null){
                     //Convierte el DTO recibido de la API en un modelo de dominio ProductPage
-                    val page = productMapper.mapToPage(dto)
-                    emit(Resource.Success(page))
+                    val productPage = productMapper.mapToPage(dto)
+                    emit(Resource.Success(productPage))
                 }else{
                     emit(Resource.Error(responseProducts.message()?:
                     "No se logro cargar los productos"))
                 }
             }else{
-                emit(Resource.Error("Error HTTP ${responseProducts.code()} : " +
-                        "${responseProducts.message()}"))
+                //Se obtiene el cuerpo del error y la convierte en texto
+                val errorJson = responseProducts.errorBody()?.string()
+                //Convertimos el json en un objeto kotlin
+                val apiError = errorJson?.let { json ->
+                    errorAdapter.fromJson(json)
+                }
+                //Se obtiene el error del parametro fields
+                val errorFields = apiError?.error?.fields
+                //Se comprueba si existen errores
+                val errorMessage = if (!errorFields.isNullOrEmpty()){
+                    /**
+                     * Se recorre las entradas del map
+                     * field = contiene el nombre del parametro
+                     * messages = contiene la lista de mensajes de error
+                     * joinToString() une los errores y los separa
+                     */
+                    errorFields.entries.joinToString("\n"){
+                        (field, messages) ->
+                        "$field: ${messages.joinToString(" , ")}"
+                    }
+                }else{
+                    //si no existe mensajes en field se manda un mensaje general
+                    apiError?.error?.message?: responseProducts.message()
+                }
+
+                //Emite el error
+                emit(Resource.Error(
+                    "Error HTTP ${responseProducts.code()}: $errorMessage"
+                ))
             }
         }catch (e: CancellationException){
             throw e

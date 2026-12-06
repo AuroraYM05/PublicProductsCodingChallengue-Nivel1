@@ -16,4 +16,30 @@
     <string name="status_product">Estado</string>
     <string name="category_product">Categoría</string>
 
+    <!--Componente ProductCategoriesSelector-->
+    <string name="name_title">Categoría</string>
+    <string name="category_null">Todas</string>
+    <string name="arrow_down_description">Mostrar opciones</string>
+    <string name="check_small_description">Opcion seleccionada</string>
+
+    <!--Componente ProductSearchField-->
+    <string name="txt_search">Buscar productos</string>
+    <string name="icon_search_description">Buscar productos</string>
+
+    <!--Componente ProductSortSelector-->
+    <string name="price_title_default">Precio</string>
+    <string name="price_null">Orden predeterminado</string>
+    <string name="price_min_max">Precio: menor a mayor</string>
+    <string name="price_max_min">Precio: mayor a menor</string>
+    <string name="icon_order">Ordenar</string>
+    <string name="arrow_down_description_Sort">Mostrar opciones</string>
+    <string name="check_small_sort">Opcion seleccionada</string>
+
+    <!--Componente ProductStatusSelector-->
+    <string name="status_null">Todos</string>
+    <string name="status_active">Activo</string>
+    <string name="status_inactive">Inactivo</string>
+    <string name="status_title_default">Estado</string>
+    <string name="arrow_down_status">Mostrar opciones</string>
+    <string name="check_small_status">Opcion seleccionada</string>
 </resources>

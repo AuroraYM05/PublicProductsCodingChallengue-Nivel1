@@ -8,7 +8,15 @@ import com.aurora03.publicproductcodingchallengecompose.domain.model.Product
 
 interface AppRepository {
 
-     fun getProducts(): Flow<Resource<ProductPage>>
+     fun getProducts(
+          page: Int = 1,
+          limit: Int = 10,
+          search: String? = null,
+          status: String? = null,
+          categoryId: String? = null,
+          sort: String? = null,
+          order: String? = null
+     ): Flow<Resource<ProductPage>>
 
      fun getCategories(): Flow<Resource<PageCategories>>
 

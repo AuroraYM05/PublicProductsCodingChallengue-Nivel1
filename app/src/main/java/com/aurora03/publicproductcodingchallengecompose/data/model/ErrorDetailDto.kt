@@ -12,5 +12,6 @@ data class ApiErrorResponseDto(
 @JsonClass(generateAdapter = true)
 data class ErrorDetailDto(
     @Json(name = "code") val code: String,
-    @Json(name = "message") val message: String
+    @Json(name = "message") val message: String,
+    @Json(name = "fields") val fields: Map<String, List<String>>? = null
 )
