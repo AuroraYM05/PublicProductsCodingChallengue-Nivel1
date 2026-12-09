@@ -30,6 +30,12 @@ android {
             "\"${localProperties.getProperty("BASE_URL")}\""
         )
 
+        buildConfigField(
+            "String",
+            "ACCESS_TOKEN",
+            "\"${localProperties.getProperty("ACCESS_TOKEN")}\""
+        )
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

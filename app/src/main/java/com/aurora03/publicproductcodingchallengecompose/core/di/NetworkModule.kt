@@ -12,26 +12,59 @@ import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 import javax.inject.Singleton
 import com.aurora03.publicproductcodingchallengecompose.BuildConfig
+import okhttp3.Interceptor
 
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
 
     private const val BASE_URL = BuildConfig.BASE_URL
+    private const val TOKEN = BuildConfig.ACCESS_TOKEN
 
     @Provides
     @Singleton
     fun provideLoggingInterceptor(): HttpLoggingInterceptor{
         return HttpLoggingInterceptor().apply {
             level = HttpLoggingInterceptor.Level.BODY
+            redactHeader("Authorization")
         }
     }
 
+    // Interceptor encargado de agregar el token a la consulta personal.
     @Provides
     @Singleton
-    fun provideOkHttpClient(loggingInterceptor: HttpLoggingInterceptor): OkHttpClient {
+    fun provideAuthInterceptor(): Interceptor {
+        return Interceptor { chain ->
+
+            // Obtiene la petición original.
+            val originalRequest = chain.request()
+
+            // Identifica el endpoint personal.
+            val isPersonalProducts =
+                originalRequest.url.encodedPath == "/api/v1/products"
+
+            // Agrega el token únicamente a la petición personal.
+            val newRequest = if (isPersonalProducts && TOKEN.isNotBlank()) {
+                originalRequest.newBuilder()
+                    .header("Authorization", "Bearer $TOKEN")
+                    .build()
+            } else {
+                originalRequest
+            }
+
+            // Continúa con la petición.
+            chain.proceed(newRequest)
+        }
+    }
+    @Provides
+    @Singleton
+    fun provideOkHttpClient(
+        loggingInterceptor: HttpLoggingInterceptor,
+        authInterceptor: Interceptor
+    ): OkHttpClient {
         return OkHttpClient.Builder()
             .addInterceptor(loggingInterceptor)
+            .addInterceptor(authInterceptor)
             .build()
     }
 

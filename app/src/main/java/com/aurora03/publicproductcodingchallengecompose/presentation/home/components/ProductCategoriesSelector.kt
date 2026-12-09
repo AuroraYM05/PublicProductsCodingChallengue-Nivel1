@@ -71,6 +71,14 @@ fun ProductCategoriesSelector(
                     .padding(vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                Icon(
+                    painter = painterResource(R.drawable.category),
+                    contentDescription = stringResource(R.string.arrow_down_description),
+                    modifier = Modifier.size(20.dp)
+                        .padding(start = 8.dp),
+                    tint = MaterialTheme.colorScheme.primary
+                )
+                
                 Text(
                     text = selectedLabel,
                     fontFamily = Inter,

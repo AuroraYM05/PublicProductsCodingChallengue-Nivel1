@@ -1,7 +1,6 @@
 package com.aurora03.publicproductcodingchallengecompose.presentation.home
 
 import com.aurora03.publicproductcodingchallengecompose.domain.model.Product
-import retrofit2.http.Query
 
 data class ProductListState(
     val products: List<Product> = emptyList(),

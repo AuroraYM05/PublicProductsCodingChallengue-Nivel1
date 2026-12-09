@@ -4,9 +4,12 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aurora03.publicproductcodingchallengecompose.core.util.Resource
+import com.aurora03.publicproductcodingchallengecompose.domain.model.ProductPage
 import com.aurora03.publicproductcodingchallengecompose.domain.usecase.GetCategoriesUseCase
+import com.aurora03.publicproductcodingchallengecompose.domain.usecase.GetPersonalProductsUseCase
 import com.aurora03.publicproductcodingchallengecompose.domain.usecase.GetProductsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -17,7 +20,8 @@ import javax.inject.Inject
 @HiltViewModel
 class AppViewModel @Inject constructor(
     private val getProductsUseCase: GetProductsUseCase,
-    private val getCategoriesUseCase: GetCategoriesUseCase
+    private val getCategoriesUseCase: GetCategoriesUseCase,
+    private val getPersonalProductsUseCase: GetPersonalProductsUseCase
 ): ViewModel() {
 
     companion object {
@@ -49,6 +53,13 @@ class AppViewModel @Inject constructor(
     private val _selectedCategoryId = MutableStateFlow<String?>(null)
     val selectedCategoryId: StateFlow<String?> = _selectedCategoryId.asStateFlow()
 
+    /**
+     * Variables para el selector de la fuente de datos
+     */
+
+    private val _selectedSource = MutableStateFlow("public")
+    val selectedSource: StateFlow<String> = _selectedSource.asStateFlow()
+
     //Variables para la paginación
     private var currentPage = 0
     private var totalPage = 1
@@ -64,14 +75,59 @@ class AppViewModel @Inject constructor(
             is ProductListAction.ClearError -> clearProductsError()
             is ProductListAction.OnProductClicked ->{
             }
-            is ProductListAction.SearchProducts -> loadProducts(
-                search = action.query.takeIf { it.isNotBlank() }
+            is ProductListAction.SearchProducts ->{
+                if (_selectedSource.value == "public") {
+                    loadProducts(
+                        search = action.query.takeIf { it.isNotBlank() }
+                    )
+                }
+            }
+        }
+    }
+
+    //Decide que consulta ejecutar segun la fuente
+    private fun requestProducts(page: Int): Flow<Resource<ProductPage>>{
+        return if (_selectedSource.value == "personal"){
+            getPersonalProductsUseCase(
+                page = page,
+                limit = 10)
+        }else{
+            getProductsUseCase(
+                page = page,
+                limit = pageSize,
+                search = currentSearch,
+                //Si existe seleccionado un orden, ordena por el campo precio,
+                //sino sera nulo.
+                sort = if (_selectedOrder.value != null) "price" else null,
+                //Guarda el orden seleccionado.
+                order = _selectedOrder.value,
+                status = _selectedStatus.value,
+                categoryId = _selectedCategoryId.value
             )
         }
     }
 
+    //Recibe la opcion de la fuente de datos seleccionada
+    fun onSourceSelected(source: String){
+        if (_selectedSource.value == source)
+            return
+
+        _selectedSource.value = source
+
+        _selectedOrder.value = null
+        _selectedStatus.value = null
+        _selectedCategoryId.value = null
+
+        currentSearch = null
+
+        loadProducts(search = null)
+    }
+
     //Recibe la opcion seleccionada desde la vista
     fun onSortOrderSelected(order: String?){
+
+        if (_selectedSource.value != "public")
+            return
         //Actualiza el estado con la seleccion del usuario
         _selectedOrder.value = order
         //Vuelve a cargar los productos aplicando el nuevo orden.
@@ -80,12 +136,16 @@ class AppViewModel @Inject constructor(
 
     //Recibe la opción seleccionada de Status
     fun onStatusSelected(status: String?){
+        if (_selectedSource.value != "public")
+            return
         _selectedStatus.value = status
         loadProducts()
     }
 
     //Recibe la categoria seleccionada desde la vista
     fun onCategorySelected(categoryId: String?){
+        if (_selectedSource.value != "public")
+            return
         _selectedCategoryId.value = categoryId
         loadProducts()
     }
@@ -99,7 +159,6 @@ class AppViewModel @Inject constructor(
     }
 
     // Consultar productos
-    //
     private fun loadProducts(search: String? = currentSearch) {
         //Guarda el texto que se usa para buscar
         currentSearch = search
@@ -108,23 +167,15 @@ class AppViewModel @Inject constructor(
         currentPage = 0
         totalPage = 1
         viewModelScope.launch {
-            getProductsUseCase(
-                page = 1,
-                limit = pageSize,
-                search = currentSearch,
-                //Si existe seleccionado un orden, ordena por el campo precio,
-                //sino sera nulo.
-                sort = if (_selectedOrder.value != null) "price" else null,
-                //Guarda el orden seleccionado.
-                order = _selectedOrder.value,
-                status = _selectedStatus.value,
-                categoryId = _selectedCategoryId.value
-            ).collect { result ->
+            requestProducts(page = 1)
+            .collect { result ->
                 when (result) {
                     is Resource.Loading -> {
                         _uiProductsState.update { currentState ->
                             currentState.copy(
+                                products= emptyList(),
                                 isLoading = true,
+                                isLoadingMore = false,
                                 hasError = false,
                                 errorMessage = null
                             )
@@ -182,15 +233,8 @@ class AppViewModel @Inject constructor(
         val nextPage = currentPage +1
 
         viewModelScope.launch {
-            getProductsUseCase(
-                page = nextPage,
-                limit = pageSize,
-                search = currentSearch,
-                sort = if(_selectedOrder.value != null) "price" else null,
-                order = _selectedOrder.value,
-                status = _selectedStatus.value,
-                categoryId = _selectedCategoryId.value
-            ).collect { result ->
+            requestProducts(page = nextPage)
+            .collect { result ->
                 when(result){
                     is Resource.Loading -> {
                         _uiProductsState.update { currentState ->

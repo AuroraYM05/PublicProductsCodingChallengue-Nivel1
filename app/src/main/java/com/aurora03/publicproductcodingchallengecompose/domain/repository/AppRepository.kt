@@ -18,6 +18,11 @@ interface AppRepository {
           order: String? = null
      ): Flow<Resource<ProductPage>>
 
+     fun getPersonalProducts(
+          page: Int = 1,
+          limit: Int = 10
+     ):Flow<Resource<ProductPage>>
+
      fun getCategories(): Flow<Resource<PageCategories>>
 
      fun getProductById(id: String): Flow<Resource<Product>>

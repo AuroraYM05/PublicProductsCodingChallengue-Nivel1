@@ -70,7 +70,7 @@ fun ProductSearchField(
     )
 }
 
-@Preview
+@Preview(showBackground = true)
 @Composable
 fun ProductSearchFieldDark(){
     PublicProductCodingChallengeComposeTheme(darkTheme = true) {
@@ -82,7 +82,7 @@ fun ProductSearchFieldDark(){
     }
 }
 
-@Preview
+@Preview(showBackground = true)
 @Composable
 fun ProductSearchFieldLight(){
     PublicProductCodingChallengeComposeTheme(darkTheme = false) {

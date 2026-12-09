@@ -42,6 +42,7 @@
     import com.aurora03.publicproductcodingchallengecompose.presentation.home.components.ProductLisItem
     import com.aurora03.publicproductcodingchallengecompose.presentation.home.components.ProductSearchField
     import com.aurora03.publicproductcodingchallengecompose.presentation.home.components.ProductSortSelector
+    import com.aurora03.publicproductcodingchallengecompose.presentation.home.components.ProductSourceSelector
     import com.aurora03.publicproductcodingchallengecompose.presentation.home.components.ProductStatusSelector
     import com.aurora03.publicproductcodingchallengecompose.ui.theme.Inter
     import com.aurora03.publicproductcodingchallengecompose.ui.theme.PublicProductCodingChallengeComposeTheme
@@ -61,9 +62,16 @@
         //Contiene el id de la categoria seleccionada
         val selectedCategoryId by viewModel.selectedCategoryId.collectAsStateWithLifecycle()
 
+        val selectedSource by viewModel.selectedSource.collectAsStateWithLifecycle()
+
         ProductListContent(
             state = uiState,
             //Envia el orden seleccionado
+
+            selectedSource = selectedSource,
+            onSourceSelected = {source ->
+                viewModel.onSourceSelected(source)
+            },
             selectedOrder = selectedOrder,
             //Pasa la función del viewModel que recibe los cambios.
             onOrderSelected = {order ->
@@ -79,7 +87,6 @@
             onCategorySelected = { categoryId ->
                 viewModel.onCategorySelected(categoryId)
             },
-
             onAction = { action ->
                 when(action){
                     is ProductListAction.OnProductClicked -> onNavigateToDetail(action.productId)
@@ -93,6 +100,8 @@
     @Composable
     private fun ProductListContent(
         state: ProductListState,
+        selectedSource: String,
+        onSourceSelected: (String) -> Unit,
         selectedOrder: String?,
         onOrderSelected: (String?) -> Unit,
         selectedStatus: String?,
@@ -161,29 +170,37 @@
                     }
                 )
 
+                ProductSourceSelector(
+                    selectedSource = selectedSource,
+                    onSourceSelected = onSourceSelected
+                )
+
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Row() {
-                    ProductCategoriesSelector(
-                        categories = categories,
-                        selectedCategoryId = selectedCategoryId,
-                        onCategorySelected = onCategorySelected
-                    )
 
-                    ProductStatusSelector(
-                        selectedStatus = selectedStatus,
-                        onStatusSelected = onStatusSelected
-                    )
+                    if (selectedSource == "public") {
 
-                    ProductSortSelector(
-                        //Muestra el orden seleccionado
-                        selectedOrder = selectedOrder,
+                        ProductCategoriesSelector(
+                            categories = categories,
+                            selectedCategoryId = selectedCategoryId,
+                            onCategorySelected = onCategorySelected
+                        )
 
-                        //Comunica al ViewModel los cambios de selección
-                        onOrderSelected = onOrderSelected
-                    )
+                        ProductStatusSelector(
+                            selectedStatus = selectedStatus,
+                            onStatusSelected = onStatusSelected
+                        )
+
+                        ProductSortSelector(
+                            //Muestra el orden seleccionado
+                            selectedOrder = selectedOrder,
+
+                            //Comunica al ViewModel los cambios de selección
+                            onOrderSelected = onOrderSelected
+                        )
+                    }
                 }
-
                 Spacer(modifier = Modifier.height(8.dp))
 
                 Box(
@@ -212,7 +229,9 @@
                                     ProductLisItem(
                                         product = product,
                                         onClick = {
+                                            if (selectedSource == "public") {
                                             onAction(ProductListAction.OnProductClicked(product.id))
+                                        }
                                         }
                                     )
                                 }
@@ -238,11 +257,11 @@
                             //Cuando se realiaza la carga sin errores pero no hay publicaciones,
                             //se muestra un mensaje
                         }
-
-                        else -> {
+                        state.products.isEmpty() -> {
                             Text(
-                                text = stringResource(R.string.text_empty_error),
-                                modifier = Modifier.align(Alignment.Center)
+                                text = "Aún no hay productos",
+                                modifier = Modifier.align(Alignment.Center),
+                                textAlign = TextAlign.Center
                             )
                         }
                     }
@@ -304,6 +323,8 @@
                     state = ProductListState(
                         products = products,
                     ),
+                    selectedSource = "public",
+                    onSourceSelected = {},
                     onAction = {},
                     onOrderSelected = {},
                     selectedOrder = null,
@@ -312,6 +333,7 @@
                     categories = emptyList(),
                     selectedCategoryId = null,
                     onCategorySelected = {}
+
                 )
             }
         }
@@ -324,6 +346,8 @@
                     state = ProductListState(
                         products = products,
                     ),
+                    selectedSource = "public",
+                    onSourceSelected = {},
                     onAction = {},
                     onOrderSelected = {},
                     selectedOrder = null,

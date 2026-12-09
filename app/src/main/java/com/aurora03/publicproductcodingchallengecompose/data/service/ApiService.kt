@@ -1,10 +1,8 @@
 package com.aurora03.publicproductcodingchallengecompose.data.service
 
 import com.aurora03.publicproductcodingchallengecompose.data.model.ProductDetailResponseDto
-import com.aurora03.publicproductcodingchallengecompose.data.model.ProductDto
 import com.aurora03.publicproductcodingchallengecompose.data.model.ProductResponseDTO
 import com.aurora03.publicproductcodingchallengecompose.data.model.ResponseCategoriesDto
-import com.aurora03.publicproductcodingchallengecompose.domain.model.Product
 import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Path
@@ -20,6 +18,12 @@ interface ApiService {
         @Query("search") search: String?,
         @Query("status") status: String?,
         @Query("categoryId") categoryId: String?
+    ): Response<ProductResponseDTO>
+
+    @GET("products")
+    suspend fun getPersonalProducts(
+        @Query("page") page: Int,
+        @Query("limit") limit: Int
     ): Response<ProductResponseDTO>
 
     @GET("public/categories")
