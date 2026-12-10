@@ -243,7 +243,7 @@ private fun ProductDetailContent(
                                 ) {
                                     Icon(
                                         painter = painterResource(R.drawable.stock_img),
-                                        contentDescription = "Stock",
+                                        contentDescription = null,
                                         modifier = Modifier.size(25.dp),
                                         tint = MaterialTheme.colorScheme.primary
                                     )
@@ -281,7 +281,7 @@ private fun ProductDetailContent(
                                 ) {
                                     Icon(
                                         painter = painterResource(R.drawable.status_img),
-                                        contentDescription = "Stock",
+                                        contentDescription = null,
                                         modifier = Modifier.size(25.dp),
                                         tint = MaterialTheme.colorScheme.primary
 
@@ -321,7 +321,7 @@ private fun ProductDetailContent(
                                 ) {
                                     Icon(
                                         painter = painterResource(R.drawable.category_img),
-                                        contentDescription = "Stock",
+                                        contentDescription = null,
                                         modifier = Modifier.size(25.dp),
                                         tint = MaterialTheme.colorScheme.primary
                                     )

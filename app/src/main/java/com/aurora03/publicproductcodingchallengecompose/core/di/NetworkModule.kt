@@ -13,6 +13,7 @@ import retrofit2.converter.moshi.MoshiConverterFactory
 import javax.inject.Singleton
 import com.aurora03.publicproductcodingchallengecompose.BuildConfig
 import okhttp3.Interceptor
+import java.util.concurrent.TimeUnit
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -65,6 +66,12 @@ object NetworkModule {
         return OkHttpClient.Builder()
             .addInterceptor(loggingInterceptor)
             .addInterceptor(authInterceptor)
+            //Tiempo para establecer conexion con el servidor
+            .connectTimeout(15, TimeUnit.SECONDS)
+            //Tiempo maximo de espera para recibir los datos
+            .readTimeout(15, TimeUnit.SECONDS)
+            //Tiempo maximo para enviar datos al servidor
+            .writeTimeout(15, TimeUnit.SECONDS)
             .build()
     }
 
