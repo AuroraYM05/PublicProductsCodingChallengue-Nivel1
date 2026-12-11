@@ -181,7 +181,7 @@ class AppViewModel @Inject constructor(
                             )
                         }
 
-                        Log.d(TAG, "Cargando productos...")
+                       // Log.d(TAG, "Cargando productos...")
                     }
 
                     is Resource.Success -> {
@@ -197,7 +197,7 @@ class AppViewModel @Inject constructor(
                             )
                         }
 
-                        Log.d(TAG, "Productos recibidos: ${result.data.products}")
+                        //Log.d(TAG, "Productos recibidos: ${result.data.products}")
                     }
 
                     is Resource.Error -> {
@@ -210,7 +210,7 @@ class AppViewModel @Inject constructor(
                             )
                         }
 
-                        Log.e(TAG, "Error al cargar productos: ${result.message}")
+                        //Log.e(TAG, "Error al cargar productos: ${result.message}")
                     }
                 }
             }
@@ -270,7 +270,7 @@ class AppViewModel @Inject constructor(
                                 errorMessage = result.message
                             )
                         }
-                        Log.d(TAG, "Error al cargar más prodcutos: ${result.message}")
+                        //Log.d(TAG, "Error al cargar más prodcutos: ${result.message}")
                     }
                 }
             }
@@ -304,7 +304,7 @@ class AppViewModel @Inject constructor(
                             )
                         }
 
-                        Log.d(TAG, "Cargando categorías...")
+                       // Log.d(TAG, "Cargando categorías...")
                     }
 
                     is Resource.Success -> {
@@ -317,7 +317,7 @@ class AppViewModel @Inject constructor(
                             )
                         }
 
-                        Log.d(TAG, "Categorías recibidas: ${result.data.categories}")
+                       // Log.d(TAG, "Categorías recibidas: ${result.data.categories}")
                     }
 
                     is Resource.Error -> {
@@ -329,7 +329,7 @@ class AppViewModel @Inject constructor(
                             )
                         }
 
-                        Log.e(TAG, "Error al cargar categorías: ${result.message}")
+                       // Log.e(TAG, "Error al cargar categorías: ${result.message}")
                     }
                 }
             }
@@ -356,10 +356,11 @@ class AppViewModel @Inject constructor(
         }
     }
 
+
     // Ejecución temporal para probar las consultas
     init {
 
-        Log.d("PRUEBA_VIEWMODEL", "AppViewModel se creó")
+       // Log.d("PRUEBA_VIEWMODEL", "AppViewModel se creó")
         loadProducts()
         loadCategories()
     }

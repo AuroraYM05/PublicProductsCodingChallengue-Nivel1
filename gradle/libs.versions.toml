@@ -16,6 +16,8 @@ okhttp = "4.12.0" # Gestiona las conexiones HTTP y permite configurar solicitude
 navigationCompose = "2.8.5" # Permite navegar entre pantallas de una aplicación Jetpack Compose.
 hiltNavigationCompose = "1.2.0" # Facilita la integración de Hilt y los ViewModel con la navegación de Compose.
 coil = "2.7.0" # Permite cargar y mostrar imágenes, por ejemplo, desde direcciones URL en una interfaz Android.
+coroutines = "1.9.0" # Permite ejecutar operaciones asíncronas y suspender tareas sin bloquear el hilo principal.
+mockk = "1.14.9"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -58,6 +60,12 @@ coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coi
 
 #Icons
 compose-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
+
+#Testing
+# Testing
+mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

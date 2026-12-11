@@ -34,6 +34,4 @@ class CategoriesMapper @Inject constructor(){
             pagination = mapToDomainPagination(dto.meta)
         )
     }
-
-
 }

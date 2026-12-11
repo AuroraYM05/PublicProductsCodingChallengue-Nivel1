@@ -40,6 +40,12 @@ android {
     }
 
     buildTypes {
+        debug {
+            enableUnitTestCoverage = true
+
+            enableAndroidTestCoverage = true
+        }
+
         release {
 
             // Desactiva la optimización y reducción del código.
@@ -101,7 +107,12 @@ dependencies {
 
     //icons
     implementation(libs.compose.material.icons.extended)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
+
+    //Test
+    //Pruebas
+    testImplementation(libs.mockk)
+    testImplementation(libs.kotlinx.coroutines.test )
+
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
